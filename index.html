@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aarav & Diya — Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}body{background:#160b10;color:#f3e9d2;font-family:'Cormorant Garamond',serif;text-align:center;overflow-x:hidden}
+.gold{color:#c9a86a}h1,h2{font-family:Cinzel,serif;letter-spacing:.14em;font-weight:700}h2{font-size:clamp(22px,5vw,34px);margin-bottom:14px}
+section{padding:72px 20px;max-width:760px;margin:auto}.script{font-family:'Great Vibes',cursive;font-size:clamp(44px,10vw,76px);color:#e8cf8f;line-height:1.1}
+p{font-size:19px;line-height:1.55;color:#e9ddc4}.btn{display:inline-block;margin-top:18px;padding:13px 30px;border:1px solid #c9a86a;color:#160b10;background:#c9a86a;border-radius:999px;font-family:Cinzel,serif;letter-spacing:.12em;font-size:13px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:#e8cf8f}
+/* doors */
+#doors{position:fixed;inset:0;z-index:50;display:flex}
+.door{flex:1;background:linear-gradient(160deg,#2a101b,#160b10);border:1px solid #c9a86a55;display:flex;align-items:center;justify-content:center;transition:transform 1.4s cubic-bezier(.7,0,.2,1)}
+#doors.open .l{transform:translateX(-100%)}#doors.open .r{transform:translateX(100%)}
+#gate{position:fixed;inset:0;z-index:51;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;transition:opacity .6s}
+#doors.open~#gate{opacity:0;pointer-events:none}
+.mono{width:92px;height:92px;border:1px solid #c9a86a;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Great Vibes',cursive;font-size:38px;color:#e8cf8f}
+/* countdown */
+.cd{display:flex;gap:10px;justify-content:center;margin-top:22px}.cd div{background:#ffffff10;border:1px solid #c9a86a44;border-radius:12px;padding:12px 0;width:72px}.cd b{font-size:26px;display:block;color:#e8cf8f;font-family:Cinzel,serif}.cd span{font-size:12px;letter-spacing:.2em}
+/* scratch */
+#scratchWrap{position:relative;width:min(420px,90vw);height:150px;margin:18px auto;border-radius:14px;overflow:hidden;border:1px solid #c9a86a}
+#reveal{position:absolute;inset:0;background:#2a101b;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#scratch{position:absolute;inset:0;touch-action:none}
+/* timeline + slideshow */
+.event{background:#ffffff0d;border:1px solid #c9a86a33;border-radius:14px;padding:20px;margin:12px 0}.event h3{font-family:Cinzel,serif;color:#e8cf8f;letter-spacing:.1em}
+.slide{height:260px;border-radius:16px;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px}.slide.on{display:flex}
+.s1{background:linear-gradient(150deg,#4a1530,#8a5a2a)}.s2{background:linear-gradient(150deg,#173a2e,#8a5a2a)}.s3{background:linear-gradient(150deg,#1c2a4a,#6a2a4a)}
+/* rsvp */
+form{max-width:440px;margin:auto;display:grid;gap:10px}input,select,textarea{padding:13px;border-radius:10px;border:1px solid #c9a86a55;background:#ffffff0d;color:#f3e9d2;font-family:inherit;font-size:17px}option{color:#000}
+footer{padding:34px 20px;color:#bfae8a;font-size:15px}.tag{position:fixed;bottom:10px;right:10px;z-index:40;background:#c9a86a;color:#160b10;font-size:11px;padding:4px 10px;border-radius:999px;font-family:Cinzel,serif;letter-spacing:.15em}
+</style></head><body>
+<div id="doors"><div class="door l"></div><div class="door r"></div></div>
+<div id="gate"><div class="mono">A&D</div><p class="gold" style="letter-spacing:.3em">THE WEDDING OF</p><div class="script">Aarav &amp; Diya</div>
+<p id="guestLine">You are cordially invited</p><button class="btn" onclick="openInv()">Open Invitation</button></div>
+
+<section><p class="gold" style="letter-spacing:.3em">WITH THE BLESSINGS OF OUR FAMILIES</p><div class="script">Aarav Sharma</div><p>&amp;</p><div class="script">Diya Patel</div>
+<p style="margin-top:14px">Sunday, 14 February 2027 · 7:00 PM onwards<br>Hyderabad, India</p>
+<div class="cd"><div><b id="d">–</b><span>DAYS</span></div><div><b id="h">–</b><span>HRS</span></div><div><b id="m">–</b><span>MIN</span></div><div><b id="s">–</b><span>SEC</span></div></div></section>
+
+<section><h2>SCRATCH TO REVEAL</h2><p>Scratch the gold card to reveal our date</p>
+<div id="scratchWrap"><div id="reveal"><p class="gold">SAVE THE DATE</p><div class="script" style="font-size:42px">14 · 02 · 2027</div></div><canvas id="scratch"></canvas></div></section>
+
+<section><h2>OUR STORY</h2><div id="show">
+<div class="slide s1 on"><div class="script">First Meeting</div><p>A rainy evening, one shared umbrella, Hyderabad 2022.</p></div>
+<div class="slide s2"><div class="script">The Proposal</div><p>Under a sky full of stars, she said yes.</p></div>
+<div class="slide s3"><div class="script">Forever Begins</div><p>Now we celebrate with the people we love most — you.</p></div></div></section>
+
+<section><h2>PROGRAMME</h2>
+<div class="event"><h3>MEHNDI</h3><p>12 Feb 2027 · 4 PM · Patel Residence, Jubilee Hills</p><a class="btn ghost" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Jubilee+Hills+Hyderabad">Directions</a></div>
+<div class="event"><h3>HALDI</h3><p>13 Feb 2027 · 9 AM · Patel Residence, Jubilee Hills</p><a class="btn ghost" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Jubilee+Hills+Hyderabad">Directions</a></div>
+<div class="event"><h3>WEDDING</h3><p>14 Feb 2027 · 7 PM · The Royal Lawns, Hyderabad</p><a class="btn ghost" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Banjara+Hills+Hyderabad">Directions</a></div>
+<div class="event"><h3>RECEPTION</h3><p>15 Feb 2027 · 7 PM · The Royal Lawns, Hyderabad</p><a class="btn ghost" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Banjara+Hills+Hyderabad">Directions</a></div></section>
+
+<section><h2>RSVP</h2><p>Please reply by 31 January 2027</p>
+<form onsubmit="return rsvp(event)"><input id="rn" placeholder="Your name" required>
+<select id="ra"><option>Joyfully Accepts</option><option>Regretfully Declines</option></select>
+<select id="rc"><option>1 Guest</option><option>2 Guests</option><option>3 Guests</option><option>4 Guests</option></select>
+<select id="rf"><option>Veg</option><option>Non-Veg</option><option>No Preference</option></select>
+<textarea id="rm" rows="3" placeholder="A message for the couple (optional)"></textarea>
+<button class="btn">Send RSVP</button><p id="rok"></p></form>
+<a class="btn ghost" target="_blank" href="https://wa.me/?text=You%20are%20invited%20to%20Aarav%20%26%20Diya's%20wedding%20—%20open%20our%20invitation">Share on WhatsApp</a></section>
+
+<footer>#AaravWedsDiya · Made with love</footer><div class="tag">SAMPLE</div>
+<script>
+// personalised guest name — same logic as Zareqia: ?to=GuestName
+const to=new URLSearchParams(location.search).get('to'); if(to) document.getElementById('guestLine').textContent='Dear '+to+', you are cordially invited';
+function openInv(){document.getElementById('doors').classList.add('open');setTimeout(()=>{doors.style.display='none';gate.style.display='none'},1500)}
+// countdown
+const T=new Date('2027-02-14T19:00:00+05:30').getTime();
+setInterval(()=>{let x=Math.max(0,T-Date.now())/1000;d.textContent=Math.floor(x/86400);h.textContent=Math.floor(x/3600)%24;m.textContent=Math.floor(x/60)%60;s.textContent=Math.floor(x)%60},1000);
+// scratch card
+const c=document.getElementById('scratch'),x=c.getContext('2d');function size(){c.width=c.offsetWidth;c.height=c.offsetHeight;x.fillStyle='#c9a86a';x.fillRect(0,0,c.width,c.height);x.fillStyle='#160b10';x.font='700 16px Cinzel';x.textAlign='center';x.fillText('SCRATCH HERE',c.width/2,c.height/2)}size();
+let down=false;function scr(e){if(!down)return;const r=c.getBoundingClientRect(),p=e.touches?e.touches[0]:e;x.globalCompositeOperation='destination-out';x.beginPath();x.arc(p.clientX-r.left,p.clientY-r.top,24,0,7);x.fill()}
+c.addEventListener('pointerdown',e=>{down=true;scr(e)});c.addEventListener('pointermove',scr);addEventListener('pointerup',()=>down=false);c.addEventListener('touchmove',scr,{passive:true});
+// slideshow
+let i=0;const sl=document.querySelectorAll('.slide');setInterval(()=>{sl[i].classList.remove('on');i=(i+1)%sl.length;sl[i].classList.add('on')},3500);
+// RSVP — frontend sample: saved on this device (real version uses Supabase, like Zareqia)
+function rsvp(e){e.preventDefault();const v={name:rn.value,attending:ra.value,count:rc.value,food:rf.value,msg:rm.value,at:new Date().toISOString()};const a=JSON.parse(localStorage.getItem('rsvps')||'[]');a.push(v);localStorage.setItem('rsvps',JSON.stringify(a));rok.textContent='Thank you, '+v.name+' — your RSVP is saved.';return false}
+</script></body></html>
